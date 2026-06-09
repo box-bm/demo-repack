@@ -17,7 +17,12 @@ import App from './App';
 import { name as appName } from './app.json';
 
 // Caché de bundles remotos en AsyncStorage.
-ScriptManager.shared.setStorage(AsyncStorage);
+// Solo en release: en desarrollo queremos descargar SIEMPRE la última versión
+// del microfrontend (si cacheáramos, al editar un MFE seguiríamos viendo el
+// bundle viejo). En producción, cachear permite arranques en frío y uso offline.
+if (!__DEV__) {
+  ScriptManager.shared.setStorage(AsyncStorage);
+}
 
 // Log didáctico: ver en consola cada bundle de microfrontend que se descarga.
 ScriptManager.shared.on('resolving', (...args) => {

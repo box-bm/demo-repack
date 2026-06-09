@@ -12,3 +12,9 @@ declare module 'Pokedex/PokedexApp' {
   const PokedexApp: ComponentType;
   export default PokedexApp;
 }
+
+declare module 'Detail/DetailApp' {
+  import type { ComponentType } from 'react';
+  const DetailApp: ComponentType;
+  export default DetailApp;
+}

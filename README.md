@@ -29,7 +29,7 @@ En web, los microfrontends permiten que varios equipos desplieguen partes de una
 |------|-----------|--------|
 | 0 | Monorepo pnpm + paquete `shared` (PokeAPI, event bus, store, tokens) | ✅ |
 | 1 | Host RN + MFE Pokedex (carga remota, lista + búsqueda) | ✅ |
-| 2 | 2º MFE (detalle) + comunicación + Reanimated | ⏳ |
+| 2 | 2º MFE (detalle) + comunicación + Reanimated | ✅ |
 | 3 | Storage local (AsyncStorage) y seguro (Keychain) | ⏳ |
 | 4 | Módulo nativo propio (TurboModule) | ⏳ |
 | 5 | Monolito + comparativa de rendimiento | ⏳ |
@@ -47,6 +47,7 @@ apps/
 packages/
   shared/            Núcleo compartido (singleton MF): PokeAPI, event bus, store, tokens.
   mfe-pokedex/       Microfrontend remoto: lista + búsqueda de Pokémon.
+  mfe-detail/        Microfrontend remoto: ficha del Pokémon con animaciones Reanimated.
 docs/                Tutorial paso a paso.
 ```
 
@@ -68,9 +69,10 @@ pnpm install
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 pnpm --filter @demo/host pods
 
-# 3. Levantar los dev-servers (en dos terminales separadas)
+# 3. Levantar los dev-servers (cada uno en su terminal)
 pnpm dev:host       # host    → http://localhost:8081
 pnpm dev:pokedex    # Pokedex → http://localhost:9001
+pnpm dev:detail     # Detail  → http://localhost:9002
 
 # 4. Compilar y ejecutar la app en el simulador (otra terminal)
 pnpm ios

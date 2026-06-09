@@ -11,7 +11,7 @@
  * Importante: NO incluye su propio NavigationContainer. Cuando va embebido, el
  * contexto de navegación lo provee el host.
  */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -43,19 +43,30 @@ export default function PokedexApp() {
   const [searchResult, setSearchResult] = useState<PokemonListItem | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
 
+  // Guarda SÍNCRONA contra llamadas concurrentes. El estado `loading` es
+  // asíncrono, así que dos invocaciones casi simultáneas (p.ej. el doble-invoke
+  // de efectos de StrictMode en dev) lo esquivan; un ref se actualiza al instante.
+  const inFlight = useRef(false);
+
   const loadMore = useCallback(async () => {
-    if (loading || nextOffset === null) return;
+    if (inFlight.current || nextOffset === null) return;
+    inFlight.current = true;
     setLoading(true);
     try {
       const page = await fetchPokemonPage(nextOffset, 30);
-      setItems((prev) => [...prev, ...page.items]);
+      // Dedupe por id por si una página se solapa con la anterior.
+      setItems((prev) => {
+        const seen = new Set(prev.map((p) => p.id));
+        return [...prev, ...page.items.filter((it) => !seen.has(it.id))];
+      });
       setNextOffset(page.nextOffset);
     } catch (e) {
       console.error('[Pokedex] error cargando página', e);
     } finally {
+      inFlight.current = false;
       setLoading(false);
     }
-  }, [loading, nextOffset]);
+  }, [nextOffset]);
 
   useEffect(() => {
     loadMore();

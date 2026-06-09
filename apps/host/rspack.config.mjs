@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import * as Repack from '@callstack/repack';
+import { ReanimatedPlugin } from '@callstack/repack-plugin-reanimated';
 import rspack from '@rspack/core';
 import { makeSharedDeps } from '../../packages/shared/mf-shared.mjs';
 
@@ -61,13 +62,17 @@ export default Repack.defineRspackConfig((env) => {
         filename: 'HostApp.container.js.bundle',
         dts: false,
         remotes: {
-          // El microfrontend Pokedex. La URL apunta al dev-server del remoto.
+          // Microfrontends que consume el host. Cada uno en su propio dev-server.
           Pokedex: `Pokedex@http://localhost:9001/${platform}/mf-manifest.json`,
+          Detail: `Detail@http://localhost:9002/${platform}/mf-manifest.json`,
         },
         shared: makeSharedDeps(pkg.dependencies, { eager: true }),
       }),
       // @react-navigation/elements pide opcionalmente masked-view; lo silenciamos.
       new rspack.IgnorePlugin({ resourceRegExp: /^@react-native-masked-view/ }),
+      // Reanimated 4: defiere la transformación de worklets a babel-swc-loader
+      // (el plugin de babel ya está en babel.config.js) y silencia warnings.
+      new ReanimatedPlugin({ unstable_disableTransform: true }),
     ],
   };
 });

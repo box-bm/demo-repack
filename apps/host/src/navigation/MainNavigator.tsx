@@ -8,12 +8,14 @@ import {
 } from '@react-navigation/native-stack';
 import { colors } from '@demo/shared';
 
+import DetailScreen from '../screens/DetailScreen';
 import HomeScreen from '../screens/HomeScreen';
 import PokedexScreen from '../screens/PokedexScreen';
 
 export type MainStackParamList = {
   Home: undefined;
   Pokedex: undefined;
+  Detail: undefined;
 };
 
 export type MainNavProp = NativeStackNavigationProp<MainStackParamList>;
@@ -39,6 +41,11 @@ export default function MainNavigator() {
         name="Pokedex"
         component={PokedexScreen}
         options={{ title: 'Pokedex (microfrontend)' }}
+      />
+      <Stack.Screen
+        name="Detail"
+        component={DetailScreen}
+        options={{ title: 'Detalle (microfrontend)' }}
       />
     </Stack.Navigator>
   );

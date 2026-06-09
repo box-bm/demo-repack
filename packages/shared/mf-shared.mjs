@@ -36,6 +36,7 @@ export function makeSharedDeps(deps, { eager }) {
     'react-native-safe-area-context',
     'react-native-screens',
     'react-native-reanimated',
+    'react-native-worklets',
   ];
   for (const name of optional) {
     if (deps[name]) {

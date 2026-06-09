@@ -9,7 +9,8 @@
   "scripts": {
     "dev:host": "pnpm --filter @demo/host start",
     "dev:pokedex": "pnpm --filter @demo/mfe-pokedex start",
-    "dev": "echo 'Levanta cada dev-server en su terminal: pnpm dev:host | pnpm dev:pokedex'",
+    "dev:detail": "pnpm --filter @demo/mfe-detail start",
+    "dev": "echo 'Levanta cada dev-server en su terminal: pnpm dev:host | pnpm dev:pokedex | pnpm dev:detail'",
     "ios": "pnpm --filter @demo/host ios",
     "android": "pnpm --filter @demo/host android",
     "typecheck": "pnpm -r --if-present typecheck",
