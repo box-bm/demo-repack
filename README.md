@@ -1,92 +1,104 @@
-# Demo: Microfrontends en React Native con Re.Pack
+# Demo: Microfrontends por dominio en React Native con Re.Pack
 
-Demo-tutorial de **microfrontends (MFE)** para una app móvil en **React Native puro (sin Expo)**, usando **Re.Pack 5** (bundler basado en Rspack) y **Module Federation 2.0**. Caso de ejemplo: **PokeAPI**.
+Demo-tutorial de **microfrontends (MFE)** para una app móvil en **React Native puro (sin Expo)**, usando **Re.Pack 5** (bundler basado en Rspack) y **Module Federation 2.0**.
 
-> Objetivo: material para evaluar en el trabajo cómo se comportan los microfrontends en móvil — comunicación entre ellos, devtools, rendimiento vs. monolito, módulos nativos, Reanimated, almacenamiento y ofuscación.
+El enfoque NO es partir la app por capas técnicas, sino por **dominios de negocio**: cada microfrontend es un **departamento/squad** dueño de un negocio completo (sus pantallas, su navegación, su lógica), y todos conviven en un mismo super-app. Caso de ejemplo: una **Pokédex super-app** con datos de **PokeAPI**.
 
-## ¿Qué es esto y por qué?
+> Objetivo: material para evaluar en el trabajo cómo se comportan los microfrontends por dominio en móvil — propiedad por squad, comunicación entre dominios, commons compartidos, devtools, rendimiento, módulos nativos, Reanimated, almacenamiento y ofuscación.
 
-En web, los microfrontends permiten que varios equipos desplieguen partes de una misma app de forma independiente. En móvil esto es más difícil porque el binario nativo se compila y publica como una sola unidad en las tiendas. **Re.Pack + Module Federation** resuelven la parte de JavaScript: el binario nativo (el _host_) es un cascarón delgado y las pantallas de negocio se descargan y ejecutan **en runtime** desde bundles servidos por separado (los _remotes_).
+## La idea en un diagrama
 
 ```
-┌─────────────────────────── BINARIO NATIVO (host) ───────────────────────────┐
-│  React · React Native · Navegación · @demo/shared (bus + store)  [singletons] │
-│                                                                               │
-│   Pantalla Home (local)         Pantalla Pokedex → import('Pokedex/...')      │
-│                                         │                                     │
-└─────────────────────────────────────────┼─────────────────────────────────────┘
-                                           │  descarga en runtime (HTTP)
-                                           ▼
-                          ┌──────────────────────────────┐
-                          │  MFE Pokedex (remote, :9001)  │  ← bundle JS independiente
-                          │  expone ./PokedexApp          │     (no va en el binario)
-                          └──────────────────────────────┘
+        ┌──────────────── HOST = SHELL del super-app ────────────────┐
+        │  tab bar · sesión · navegación entre dominios · ScriptManager│
+        └───┬───────────────────┬───────────────────┬─────────────────┘
+            │ import() runtime   │                   │
+      ┌─────▼─────┐        ┌─────▼─────┐       ┌─────▼─────┐
+      │  CATÁLOGO │        │  EQUIPO   │       │  CUENTA   │   ← cada dominio es un
+      │ (squad)   │        │ (squad)   │       │ (squad)   │     MFE remoto (:9001-3)
+      │ Lista→Det.│        │ mi equipo │       │ perfil    │     con su nav propia
+      │ Reanimated│        │ persistido│       │ + sesión  │
+      └─────┬─────┘        └─────┬─────┘       └─────┬─────┘
+            └────────────────────┼───────────────────┘
+              ┌──────────────────┴──────────────────┐
+              │  @demo/commons   ·   @demo/ui        │  ← "commons" compartidos
+              │  api · bus · sesión · storage · team │     (singletons MF)
+              └──────────────────────────────────────┘
 ```
 
-## Estado actual (por capas)
+- El **host** es el único binario nativo: un shell delgado con una **barra de pestañas**, donde cada pestaña monta un **dominio** descargado en runtime.
+- Cada **dominio** es un negocio autónomo con su propia navegación interna. La navegación **entre** dominios la orquesta el host (por eventos del bus).
+- Los **commons** (`@demo/commons`, `@demo/ui`) son singletons de Module Federation: una sola instancia de cada uno para todos los dominios.
 
-| Capa | Contenido | Estado |
+## Estado actual
+
+| Hito | Contenido | Estado |
 |------|-----------|--------|
-| 0 | Monorepo pnpm + paquete `shared` (PokeAPI, event bus, store, tokens) | ✅ |
-| 1 | Host RN + MFE Pokedex (carga remota, lista + búsqueda) | ✅ |
-| 2 | 2º MFE (detalle) + comunicación + Reanimated | ✅ |
-| 3 | Storage local (AsyncStorage) y seguro (Keychain) | ⏳ |
-| 4 | Módulo nativo propio (TurboModule) | ⏳ |
-| 5 | Monolito + comparativa de rendimiento | ⏳ |
-| 6 | DevTools y debug | ⏳ |
-| 7 | Ofuscación de código | ⏳ |
-| 8 | Paridad Android | ⏳ |
+| Fundación MF | Host + carga remota en runtime, singletons, event bus | ✅ |
+| Reanimated | Animaciones dentro de un MFE (motor nativo en host) | ✅ |
+| **Dominios por negocio** | Shell con tabs + Catálogo/Equipo/Cuenta + commons/ui | ✅ |
+| Storage local | "Mi equipo" persistido (servicio de storage inyectable) | ✅ |
+| Storage seguro | PIN con Keychain en Cuenta | ⏳ |
+| Módulo nativo | TurboModule propio consumido por un dominio | ⏳ |
+| Rendimiento | Monolito vs super-app (bundles, arranque) | ⏳ |
+| DevTools | Depuración de MFEs | ⏳ |
+| Ofuscación | Pipeline de ofuscación del JS | ⏳ |
+| Android | Paridad en Pixel | ⏳ |
 
-El tutorial paso a paso está en [`docs/`](docs/). Empieza por [docs/00-intro.md](docs/00-intro.md).
+El tutorial paso a paso está en [`docs/`](docs/). Empieza por [docs/00-intro.md](docs/00-intro.md); el modelo por dominios está en [docs/06-dominios-por-negocio.md](docs/06-dominios-por-negocio.md).
 
 ## Estructura
 
 ```
 apps/
-  host/              App shell (RN 0.85, único binario nativo). Re.Pack como host MF.
+  host/                 Shell del super-app (RN 0.85, único binario). Tab bar + Re.Pack host.
 packages/
-  shared/            Núcleo compartido (singleton MF): PokeAPI, event bus, store, tokens.
-  mfe-pokedex/       Microfrontend remoto: lista + búsqueda de Pokémon.
-  mfe-detail/        Microfrontend remoto: ficha del Pokémon con animaciones Reanimated.
-docs/                Tutorial paso a paso.
+  commons/              @demo/commons — plataforma: api PokeAPI, bus inter-dominio,
+                        sesión, servicio de storage (contrato inyectable), team slice.
+  ui/                   @demo/ui — design system: tokens + componentes base.
+  mfe-catalogo/         Dominio Catálogo: explorar (Lista→Detalle), Reanimated.   (:9001)
+  mfe-equipo/           Dominio Equipo: "mi equipo", persistido localmente.        (:9002)
+  mfe-cuenta/           Dominio Cuenta: perfil + sesión (+ PIN seguro próximamente).(:9003)
+docs/                   Tutorial paso a paso.
 ```
 
 ## Requisitos
 
-- Node ≥ 20 (probado con Node 26)
-- pnpm ≥ 10
+- Node ≥ 20 (probado con Node 26) · pnpm ≥ 10
 - Xcode (iOS) — probado con Xcode 26, simulador iPhone 17
 - Ruby + CocoaPods (para iOS)
 
 ## Arranque rápido (iOS)
 
 ```bash
-# 1. Instalar dependencias del monorepo
+# 1. Dependencias del monorepo
 pnpm install
 
-# 2. Instalar pods del host (solo la primera vez o tras cambios nativos)
-#    Nota: en macOS con Ruby 3.4 exporta el locale para evitar un fallo de CocoaPods:
+# 2. Pods del host (primera vez o tras cambios nativos)
+#    En macOS con Ruby 3.4, exporta el locale para evitar un fallo de CocoaPods:
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 pnpm --filter @demo/host pods
 
-# 3. Levantar los dev-servers (cada uno en su terminal)
-pnpm dev:host       # host    → http://localhost:8081
-pnpm dev:pokedex    # Pokedex → http://localhost:9001
-pnpm dev:detail     # Detail  → http://localhost:9002
+# 3. Dev-servers: host + un dominio por terminal
+pnpm dev:host       # shell    → http://localhost:8081
+pnpm dev:catalogo   # Catálogo → http://localhost:9001
+pnpm dev:equipo     # Equipo   → http://localhost:9002
+pnpm dev:cuenta     # Cuenta   → http://localhost:9003
 
-# 4. Compilar y ejecutar la app en el simulador (otra terminal)
+# 4. Compilar y ejecutar la app (otra terminal)
 pnpm ios
 ```
 
-Verás la pantalla **Home** del host. Al pulsar **"Abrir Pokedex"** el host descarga el microfrontend desde `:9001` y lo monta. En los logs del dev-server del host aparece la traza del `ScriptManager` descargando el bundle remoto.
+La app abre en la pestaña **Catálogo**, cuyo bundle se descargó de `:9001` en runtime (ver los logs del `ScriptManager` en la terminal del host). Cambia de pestaña para que el shell monte los otros dominios desde sus dev-servers.
 
-> Cada microfrontend tiene su **propio** dev-server. Eso es lo que permite, en producción, desplegar cada uno por separado sin recompilar el binario.
+> Cada dominio tiene su **propio** dev-server: eso es lo que permite, en producción, que cada squad despliegue su parte sin recompilar el binario.
+
+**Prueba que de verdad es modular:** mata el dev-server de un dominio (p.ej. `Ctrl+C` en `dev:equipo`) y entra a su pestaña → verás el _error boundary_ del dominio. Relevántalo y reintenta → carga. El código no estaba en el binario: vino por la red.
 
 ## Comandos útiles
 
 ```bash
-pnpm dev:host          # dev-server del host (:8081)
-pnpm dev:pokedex       # dev-server del MFE Pokedex (:9001)
-pnpm ios               # build + run en simulador iOS
-pnpm typecheck         # typecheck de todos los paquetes
+pnpm dev:host | dev:catalogo | dev:equipo | dev:cuenta   # dev-servers
+pnpm ios                                                 # build + run iOS
+pnpm typecheck                                           # typecheck de todo el monorepo
 ```

@@ -1,7 +1,16 @@
 # 00 · Introducción: microfrontends en móvil
 
 > Tutorial de la demo. Capítulos:
-> **00 Intro** · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md)
+> **00 Intro** · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [**06 Dominios por negocio**](06-dominios-por-negocio.md)
+
+> ⚠️ **Nota de evolución.** Los capítulos 01–05 enseñan la **mecánica** de Module
+> Federation y Reanimated usando una primera estructura (MFEs `Pokedex`/`Detail`
+> y el paquete `@demo/shared`). La demo evolucionó después a un modelo por
+> **dominios de negocio**: `Pokedex`+`Detail` se fusionaron en el dominio
+> **Catálogo**, y `@demo/shared` se dividió en **`@demo/commons`** + **`@demo/ui`**.
+> El modelo vigente (el que importa para tu organización) está en
+> [06 · Dominios por negocio](06-dominios-por-negocio.md). La mecánica de 01–05
+> sigue siendo válida; solo cambian los nombres y dónde se trazan las fronteras.
 
 ## El problema
 
