@@ -16,6 +16,7 @@
     "android": "pnpm --filter @demo/host android",
     "typecheck": "pnpm -r --if-present typecheck",
     "obfuscate:compare": "node tools/obfuscation/compare.mjs",
+    "mfe:inspect": "node tools/devtools/inspect.mjs",
     "clean": "pnpm -r --if-present clean"
   },
   "devDependencies": {

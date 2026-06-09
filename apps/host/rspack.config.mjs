@@ -16,15 +16,13 @@ const pkg = require('./package.json');
  * microfrontends (remotes) declarados abajo a través de Module Federation 2.0.
  *
  * Conceptos clave:
- *  - `remotes`: mapa nombre -> URL del manifiesto MF del remoto. Con MF2 el
+ *  - `remotes`: mapa nombre -> URL del manifiesto MF del dominio. Con MF2 el
  *    runtime descarga `mf-manifest.json`, resuelve los chunks y los carga vía
- *    el ScriptManager de Re.Pack. En dev cada remoto sirve su manifiesto desde
- *    su propio dev-server (Pokedex en :9001).
- *  - `shared`: librerías que host y remotes deben COMPARTIR como una sola
- *    instancia (`singleton`). Si no, tendríamos dos Reacts, dos stores, etc., y
- *    se romperían hooks, navegación y nuestro estado compartido `@demo/shared`.
- *    En el host van `eager: true` (se incluyen en el bundle inicial); en los
- *    remotes van `eager: false` (las toman del host en runtime).
+ *    el ScriptManager de Re.Pack. En dev cada dominio sirve su manifiesto desde
+ *    su propio dev-server (Catálogo :9001, Equipo :9002, Cuenta :9003).
+ *  - `shared`: librerías que host y dominios COMPARTEN como una sola instancia
+ *    (`singleton`): `@demo/commons`, `@demo/ui`, React, RN, navegación… En el
+ *    host van `eager: true`; en los dominios `eager: false` (las toman del host).
  */
 export default Repack.defineRspackConfig((env) => {
   const { mode, context, platform } = env;

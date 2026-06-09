@@ -23,8 +23,19 @@ import { keychainStore } from './src/secureStore';
 if (!__DEV__) {
   ScriptManager.shared.setStorage(AsyncStorage);
 }
+// Trazas didácticas del ciclo de vida de carga de cada dominio (útiles para
+// depurar MFEs: qué se resuelve, desde dónde se descarga, y los fallos).
+ScriptManager.shared.on('resolving', (scriptId, caller) => {
+  console.log(`[MFE] resolviendo "${scriptId}"${caller ? ` (pedido por ${caller})` : ''}`);
+});
 ScriptManager.shared.on('loading', (script) => {
-  console.log('[ScriptManager] cargando bundle de dominio:', script.locator.url);
+  console.log('[MFE] descargando bundle:', script.locator.url);
+});
+ScriptManager.shared.on('loaded', (script) => {
+  console.log('[MFE] cargado:', script.locator.uniqueId);
+});
+ScriptManager.shared.on('error', (error) => {
+  console.warn('[MFE] error cargando bundle:', error?.message ?? error);
 });
 
 // 2. El host inyecta las implementaciones nativas del storage en commons:

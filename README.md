@@ -41,7 +41,8 @@ El enfoque NO es partir la app por capas técnicas, sino por **dominios de negoc
 | Storage seguro | PIN con Keychain en Cuenta | ✅ |
 | Módulo nativo | TurboModule propio consumido por un dominio | ✅ |
 | Ofuscación | javascript-obfuscator en el bundle del dominio | ✅ |
-| DevTools | Depuración de MFEs | ⏳ |
+| DevTools | Depuración de MFEs + inspector de manifiestos | ✅ |
+| Guía de migración | De monolito a MFE por dominio (fintech) | ✅ |
 | Android | Paridad en Pixel | ⏳ |
 
 > _Rendimiento monolito vs. super-app: omitido a propósito de esta demo._
@@ -63,8 +64,12 @@ packages/
   native-device/        @demo/native-device — TurboModule propio (info del dispositivo).
 tools/
   obfuscation/          @demo/obfuscator — plugin Rspack de ofuscación + comparador.
-docs/                   Tutorial paso a paso.
+  devtools/             inspect.mjs — inspector de manifiestos MF (pnpm mfe:inspect).
+docs/                   Tutorial paso a paso (incl. 11-migracion.md).
 ```
+
+> 📄 ¿Evaluando migrar tu app? Lee la [**guía de migración**](docs/11-migracion.md)
+> (de monolito a MFE por dominio, con ejemplo fintech).
 
 ## Requisitos
 
