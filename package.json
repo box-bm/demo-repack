@@ -1,0 +1,22 @@
+{
+  "name": "demo-repack-microfrontends",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo-tutorial de microfrontends en React Native (sin Expo) con Re.Pack 5 + Module Federation 2.0. Caso PokeAPI.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:host": "pnpm --filter @demo/host start",
+    "dev:pokedex": "pnpm --filter @demo/mfe-pokedex start",
+    "dev": "echo 'Levanta cada dev-server en su terminal: pnpm dev:host | pnpm dev:pokedex'",
+    "ios": "pnpm --filter @demo/host ios",
+    "android": "pnpm --filter @demo/host android",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "clean": "pnpm -r --if-present clean"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

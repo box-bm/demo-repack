@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build / bundles
+dist/
+build/
+*.tsbuildinfo
+.rspack-cache/
+.repack/
+
+# React Native / iOS
+ios/Pods/
+ios/build/
+ios/*.xcworkspace/xcuserdata/
+ios/*.xcodeproj/xcuserdata/
+DerivedData/
+*.hmap
+*.ipa
+
+# React Native / Android
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+*.keystore
+!debug.keystore
+*.apk
+*.aab
+
+# Metro / RN
+.metro-health-check*
+metro.config.js.bak
+
+# misc
+.DS_Store
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.env
+.env.local
+coverage/
+
+# metrics output
+tools/metrics/results/*.json
