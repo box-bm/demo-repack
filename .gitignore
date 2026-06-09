@@ -44,3 +44,6 @@ coverage/
 
 # metrics output
 tools/metrics/results/*.json
+
+# obfuscation comparison output
+tools/obfuscation/.out/

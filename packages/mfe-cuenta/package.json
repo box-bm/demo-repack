@@ -18,6 +18,7 @@
   },
   "devDependencies": {
     "@callstack/repack": "5.2.5",
+    "@demo/obfuscator": "workspace:*",
     "@module-federation/enhanced": "2.1.0",
     "@react-native-community/cli": "20.1.0",
     "@react-native/babel-preset": "0.85.3",

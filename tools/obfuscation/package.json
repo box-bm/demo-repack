@@ -1,0 +1,11 @@
+{
+  "name": "@demo/obfuscator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Loader de Rspack para ofuscar el código fuente de un dominio con javascript-obfuscator, más presets y un script de comparación antes/después.",
+  "type": "commonjs",
+  "main": "./plugin.cjs",
+  "dependencies": {
+    "javascript-obfuscator": "5.4.3"
+  }
+}

@@ -40,8 +40,8 @@ El enfoque NO es partir la app por capas técnicas, sino por **dominios de negoc
 | Storage local | "Mi equipo" persistido (servicio de storage inyectable) | ✅ |
 | Storage seguro | PIN con Keychain en Cuenta | ✅ |
 | Módulo nativo | TurboModule propio consumido por un dominio | ✅ |
+| Ofuscación | javascript-obfuscator en el bundle del dominio | ✅ |
 | DevTools | Depuración de MFEs | ⏳ |
-| Ofuscación | Pipeline de ofuscación del JS | ⏳ |
 | Android | Paridad en Pixel | ⏳ |
 
 > _Rendimiento monolito vs. super-app: omitido a propósito de esta demo._
@@ -61,6 +61,8 @@ packages/
   mfe-equipo/           Dominio Equipo: "mi equipo", persistido localmente.        (:9002)
   mfe-cuenta/           Dominio Cuenta: perfil, sesión, PIN seguro (Keychain), info nativa.(:9003)
   native-device/        @demo/native-device — TurboModule propio (info del dispositivo).
+tools/
+  obfuscation/          @demo/obfuscator — plugin Rspack de ofuscación + comparador.
 docs/                   Tutorial paso a paso.
 ```
 

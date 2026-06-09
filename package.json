@@ -15,6 +15,7 @@
     "ios": "pnpm --filter @demo/host ios",
     "android": "pnpm --filter @demo/host android",
     "typecheck": "pnpm -r --if-present typecheck",
+    "obfuscate:compare": "node tools/obfuscation/compare.mjs",
     "clean": "pnpm -r --if-present clean"
   },
   "devDependencies": {
