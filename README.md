@@ -39,11 +39,12 @@ El enfoque NO es partir la app por capas técnicas, sino por **dominios de negoc
 | **Dominios por negocio** | Shell con tabs + Catálogo/Equipo/Cuenta + commons/ui | ✅ |
 | Storage local | "Mi equipo" persistido (servicio de storage inyectable) | ✅ |
 | Storage seguro | PIN con Keychain en Cuenta | ✅ |
-| Módulo nativo | TurboModule propio consumido por un dominio | ⏳ |
-| Rendimiento | Monolito vs super-app (bundles, arranque) | ⏳ |
+| Módulo nativo | TurboModule propio consumido por un dominio | ✅ |
 | DevTools | Depuración de MFEs | ⏳ |
 | Ofuscación | Pipeline de ofuscación del JS | ⏳ |
 | Android | Paridad en Pixel | ⏳ |
+
+> _Rendimiento monolito vs. super-app: omitido a propósito de esta demo._
 
 El tutorial paso a paso está en [`docs/`](docs/). Empieza por [docs/00-intro.md](docs/00-intro.md); el modelo por dominios está en [docs/06-dominios-por-negocio.md](docs/06-dominios-por-negocio.md).
 
@@ -58,7 +59,8 @@ packages/
   ui/                   @demo/ui — design system: tokens + componentes base.
   mfe-catalogo/         Dominio Catálogo: explorar (Lista→Detalle), Reanimated.   (:9001)
   mfe-equipo/           Dominio Equipo: "mi equipo", persistido localmente.        (:9002)
-  mfe-cuenta/           Dominio Cuenta: perfil + sesión (+ PIN seguro próximamente).(:9003)
+  mfe-cuenta/           Dominio Cuenta: perfil, sesión, PIN seguro (Keychain), info nativa.(:9003)
+  native-device/        @demo/native-device — TurboModule propio (info del dispositivo).
 docs/                   Tutorial paso a paso.
 ```
 

@@ -16,6 +16,7 @@ import {
 } from '@demo/commons';
 import { Screen, colors, radius, spacing, typography } from '@demo/ui';
 
+import { DeviceCard } from './DeviceCard';
 import { PinManager } from './PinManager';
 
 const TIERS: User['tier'][] = ['novato', 'entrenador', 'maestro'];
@@ -67,6 +68,7 @@ export default function CuentaApp() {
         </View>
 
           <PinManager />
+          <DeviceCard />
         </ScrollView>
       </SafeAreaView>
     </Screen>

@@ -1,0 +1,36 @@
+{
+  "name": "@demo/native-device",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Módulo nativo propio (TurboModule) que expone info del dispositivo. La parte nativa se compila en el host; los dominios consumen su API JS.",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "5.9.2"
+  },
+  "codegenConfig": {
+    "name": "NativeRepackDeviceSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.demo.repackdevice"
+    },
+    "ios": {
+      "modulesProvider": {
+        "NativeRepackDevice": "RCTNativeRepackDevice"
+      }
+    }
+  }
+}

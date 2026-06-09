@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@demo/commons": "workspace:*",
+    "@demo/native-device": "workspace:*",
     "@demo/ui": "workspace:*",
     "@module-federation/enhanced": "2.1.0",
     "@module-federation/runtime": "2.1.0",
