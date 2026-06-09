@@ -8,7 +8,7 @@
  */
 import { Component, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, radius, typography } from '@demo/shared';
+import { colors, spacing, radius, typography } from '@demo/ui';
 
 interface Props {
   children: ReactNode;
@@ -46,8 +46,8 @@ export class RemoteErrorBoundary extends Component<Props, State> {
           <Text style={styles.title}>No se pudo cargar “{this.props.name}”</Text>
           <Text style={styles.detail}>{this.state.error.message}</Text>
           <Text style={styles.hint}>
-            ¿Está levantado su dev-server? Ejecuta {'\n'}
-            <Text style={styles.code}>pnpm dev:pokedex</Text>
+            ¿Está levantado el dev-server de este dominio?{'\n'}
+            Ejecuta su <Text style={styles.code}>pnpm dev:*</Text> correspondiente.
           </Text>
           <Pressable style={styles.retry} onPress={this.handleRetry}>
             <Text style={styles.retryText}>Reintentar</Text>

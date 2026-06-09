@@ -1,0 +1,28 @@
+{
+  "name": "@demo/mfe-cuenta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dominio CUENTA (squad Cuenta): perfil del usuario, ajustes y (en el siguiente paso) PIN con almacenamiento seguro. Contenedor remoto de Module Federation.",
+  "scripts": {
+    "start": "react-native webpack-start --config rspack.config.mjs --port 9003",
+    "bundle:ios": "react-native webpack-bundle --config rspack.config.mjs --platform ios --entry-file index.js --bundle-output build/index.ios.bundle --dev false",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@demo/commons": "workspace:*",
+    "@demo/ui": "workspace:*",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-safe-area-context": "5.8.0"
+  },
+  "devDependencies": {
+    "@callstack/repack": "5.2.5",
+    "@module-federation/enhanced": "2.1.0",
+    "@react-native-community/cli": "20.1.0",
+    "@react-native/babel-preset": "0.85.3",
+    "@rspack/core": "1.7.11",
+    "@swc/helpers": "0.5.23",
+    "@types/react": "^19.2.0",
+    "typescript": "5.9.2"
+  }
+}

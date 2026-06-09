@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev:host": "pnpm --filter @demo/host start",
-    "dev:pokedex": "pnpm --filter @demo/mfe-pokedex start",
-    "dev:detail": "pnpm --filter @demo/mfe-detail start",
-    "dev": "echo 'Levanta cada dev-server en su terminal: pnpm dev:host | pnpm dev:pokedex | pnpm dev:detail'",
+    "dev:catalogo": "pnpm --filter @demo/mfe-catalogo start",
+    "dev:equipo": "pnpm --filter @demo/mfe-equipo start",
+    "dev:cuenta": "pnpm --filter @demo/mfe-cuenta start",
+    "dev": "echo 'Levanta cada dev-server en su terminal: pnpm dev:host | pnpm dev:catalogo | pnpm dev:equipo | pnpm dev:cuenta'",
     "ios": "pnpm --filter @demo/host ios",
     "android": "pnpm --filter @demo/host android",
     "typecheck": "pnpm -r --if-present typecheck",

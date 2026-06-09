@@ -1,0 +1,27 @@
+{
+  "name": "@demo/commons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma compartida entre dominios (commons): cliente de endpoints, sesión, servicio de storage (contrato inyectable), event bus y estado transversal de equipo. Singleton de Module Federation.",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mitt": "3.0.1",
+    "zustand": "5.0.14"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "5.9.2"
+  }
+}

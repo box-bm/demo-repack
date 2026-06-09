@@ -1,20 +1,24 @@
 /**
- * Declaraciones de tipos para los microfrontends remotos.
+ * Declaraciones de tipos para los DOMINIOS remotos.
  *
- * Como `import('Pokedex/PokedexApp')` se resuelve en runtime (no es un archivo
- * en disco), TypeScript no sabe su tipo. Aquí declaramos el contrato del
- * módulo expuesto. En una configuración avanzada, Module Federation puede
- * generar estos .d.ts automáticamente (opción `dts: true`), pero declararlos a
- * mano deja el contrato explícito y versionable.
+ * Como `import('Catalogo/CatalogoApp')` se resuelve en runtime (no es un archivo
+ * en disco), TypeScript no sabe su tipo. Declaramos aquí el contrato del módulo
+ * raíz que expone cada dominio.
  */
-declare module 'Pokedex/PokedexApp' {
+declare module 'Catalogo/CatalogoApp' {
   import type { ComponentType } from 'react';
-  const PokedexApp: ComponentType;
-  export default PokedexApp;
+  const CatalogoApp: ComponentType;
+  export default CatalogoApp;
 }
 
-declare module 'Detail/DetailApp' {
+declare module 'Equipo/EquipoApp' {
   import type { ComponentType } from 'react';
-  const DetailApp: ComponentType;
-  export default DetailApp;
+  const EquipoApp: ComponentType;
+  export default EquipoApp;
+}
+
+declare module 'Cuenta/CuentaApp' {
+  import type { ComponentType } from 'react';
+  const CuentaApp: ComponentType;
+  export default CuentaApp;
 }

@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import * as Repack from '@callstack/repack';
 import { ReanimatedPlugin } from '@callstack/repack-plugin-reanimated';
 import rspack from '@rspack/core';
-import { makeSharedDeps } from '../../packages/shared/mf-shared.mjs';
+import { makeSharedDeps } from '../../packages/commons/mf-shared.mjs';
 
 // createRequire para leer package.json sin depender de import attributes
 // (el cargador de configs de Re.Pack no siempre los soporta).
@@ -62,9 +62,10 @@ export default Repack.defineRspackConfig((env) => {
         filename: 'HostApp.container.js.bundle',
         dts: false,
         remotes: {
-          // Microfrontends que consume el host. Cada uno en su propio dev-server.
-          Pokedex: `Pokedex@http://localhost:9001/${platform}/mf-manifest.json`,
-          Detail: `Detail@http://localhost:9002/${platform}/mf-manifest.json`,
+          // Dominios (departamentos) que monta el shell. Cada uno en su dev-server.
+          Catalogo: `Catalogo@http://localhost:9001/${platform}/mf-manifest.json`,
+          Equipo: `Equipo@http://localhost:9002/${platform}/mf-manifest.json`,
+          Cuenta: `Cuenta@http://localhost:9003/${platform}/mf-manifest.json`,
         },
         shared: makeSharedDeps(pkg.dependencies, { eager: true }),
       }),
