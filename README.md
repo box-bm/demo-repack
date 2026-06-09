@@ -38,7 +38,7 @@ El enfoque NO es partir la app por capas técnicas, sino por **dominios de negoc
 | Reanimated | Animaciones dentro de un MFE (motor nativo en host) | ✅ |
 | **Dominios por negocio** | Shell con tabs + Catálogo/Equipo/Cuenta + commons/ui | ✅ |
 | Storage local | "Mi equipo" persistido (servicio de storage inyectable) | ✅ |
-| Storage seguro | PIN con Keychain en Cuenta | ⏳ |
+| Storage seguro | PIN con Keychain en Cuenta | ✅ |
 | Módulo nativo | TurboModule propio consumido por un dominio | ⏳ |
 | Rendimiento | Monolito vs super-app (bundles, arranque) | ⏳ |
 | DevTools | Depuración de MFEs | ⏳ |

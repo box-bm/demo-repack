@@ -6,7 +6,7 @@
  * producen. El PIN con almacenamiento SEGURO (Keychain) se añade en el
  * siguiente paso (requiere recompilar el binario).
  */
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   selectTeamList,
@@ -15,6 +15,8 @@ import {
   type User,
 } from '@demo/commons';
 import { Screen, colors, radius, spacing, typography } from '@demo/ui';
+
+import { PinManager } from './PinManager';
 
 const TIERS: User['tier'][] = ['novato', 'entrenador', 'maestro'];
 
@@ -25,8 +27,9 @@ export default function CuentaApp() {
 
   return (
     <Screen>
-      <SafeAreaView style={styles.safe}>
-        <View style={styles.avatar}>
+      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+        <ScrollView contentContainerStyle={styles.safe}>
+          <View style={styles.avatar}>
           <Text style={styles.avatarText}>
             {user.name.charAt(0).toUpperCase()}
           </Text>
@@ -63,21 +66,15 @@ export default function CuentaApp() {
           <Text style={styles.statLabel}>Pokémon en tu equipo</Text>
         </View>
 
-        <View style={styles.note}>
-          <Text style={styles.noteTitle}>🔐 PIN seguro</Text>
-          <Text style={styles.noteBody}>
-            Próximo paso: guardar un PIN con almacenamiento seguro (Keychain),
-            usando el servicio `secureStorage` de @demo/commons que el host
-            respaldará con el módulo nativo.
-          </Text>
-        </View>
+          <PinManager />
+        </ScrollView>
       </SafeAreaView>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, padding: spacing.lg, gap: spacing.lg },
+  safe: { padding: spacing.lg, gap: spacing.lg, paddingBottom: spacing.xxl },
   avatar: {
     alignSelf: 'center',
     width: 88,
@@ -121,12 +118,4 @@ const styles = StyleSheet.create({
   },
   statValue: { ...typography.title, color: colors.accent },
   statLabel: { ...typography.caption, color: colors.textMuted },
-  note: {
-    backgroundColor: colors.surfaceAlt,
-    borderRadius: radius.md,
-    padding: spacing.md,
-    gap: spacing.xs,
-  },
-  noteTitle: { ...typography.body, color: colors.text, fontWeight: '700' },
-  noteBody: { ...typography.caption, color: colors.textMuted, lineHeight: 18 },
 });

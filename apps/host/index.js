@@ -17,6 +17,7 @@ import { configureStorage, useTeamStore } from '@demo/commons';
 
 import App from './App';
 import { name as appName } from './app.json';
+import { keychainStore } from './src/secureStore';
 
 // 1. Caché de bundles remotos (solo release).
 if (!__DEV__) {
@@ -26,10 +27,12 @@ ScriptManager.shared.on('loading', (script) => {
   console.log('[ScriptManager] cargando bundle de dominio:', script.locator.url);
 });
 
-// 2. El host inyecta la implementación nativa del storage local en commons.
-//    A partir de aquí, cualquier dominio que use `localStorage` de @demo/commons
-//    está realmente escribiendo en AsyncStorage, sin saberlo.
-configureStorage({ local: AsyncStorage });
+// 2. El host inyecta las implementaciones nativas del storage en commons:
+//    - local  → AsyncStorage (no cifrado)
+//    - secure → Keychain (cifrado por el sistema)
+//    A partir de aquí, un dominio que use `localStorage`/`secureStorage` de
+//    @demo/commons escribe en el módulo nativo correspondiente, sin conocerlo.
+configureStorage({ local: AsyncStorage, secure: keychainStore });
 
 // 3. Hidratar "mi equipo" persistido (lo usan Catálogo, Equipo y Cuenta).
 void useTeamStore.getState().hydrate();
