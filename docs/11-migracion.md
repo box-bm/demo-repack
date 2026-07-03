@@ -1,5 +1,7 @@
 # 11 · Guía de migración: de monolito a microfrontends por dominio
 
+> [00 Intro](00-intro.md) · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · [09 Ofuscación](09-ofuscacion.md) · [10 DevTools](10-devtools-y-debug.md) · **11 Migración**
+
 > Cómo llevar una app React Native **monolítica** existente a la arquitectura por
 > dominios de esta demo, **sin big-bang**, repartiendo la propiedad por squads.
 > Ejemplo guía: una **super-app fintech** con departamentos de **Onboarding/Login**,

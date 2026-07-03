@@ -1,6 +1,6 @@
 # 01 · Setup del monorepo
 
-> [00 Intro](00-intro.md) · **01 Setup monorepo** · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md)
+> [00 Intro](00-intro.md) · **01 Setup monorepo** · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · [09 Ofuscación](09-ofuscacion.md) · [10 DevTools](10-devtools-y-debug.md) · [11 Migración](11-migracion.md)
 
 ## ¿Por qué un monorepo?
 
@@ -83,4 +83,4 @@ pnpm install
 
 Esto resuelve los 3 workspaces y deja `node_modules` plano en la raíz.
 
-Siguiente: [02 · Module Federation, conceptos →](02-module-federation-basics.md)
+← [00 · Intro](00-intro.md) · Siguiente: [02 · Module Federation, conceptos →](02-module-federation-basics.md)

@@ -1,5 +1,7 @@
 # 06 · Microfrontends por dominio de negocio (el modelo)
 
+> [00 Intro](00-intro.md) · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · **06 Dominios por negocio** · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · [09 Ofuscación](09-ofuscacion.md) · [10 DevTools](10-devtools-y-debug.md) · [11 Migración](11-migracion.md)
+
 > Este es el capítulo conceptual más importante. Explica POR QUÉ partimos la app
 > como la partimos. Los capítulos [01–05](00-intro.md) enseñan la mecánica de
 > Module Federation y Reanimated; aquí está la arquitectura que la usa.
@@ -101,4 +103,4 @@ Por eso `packages/commons/mf-shared.mjs` marca esos paquetes como compartidos **
 
 Cada squad es dueño de su carpeta `mfe-*`, la construye y la despliega; los commons los mantiene plataforma. Eso es lo que esta arquitectura habilita.
 
-← [05 · Reanimated](05-reanimated.md)
+← [05 · Reanimated](05-reanimated.md) · Siguiente: [07 · Almacenamiento local y seguro →](07-storage-local-y-seguro.md)

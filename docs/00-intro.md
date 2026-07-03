@@ -1,7 +1,7 @@
 # 00 · Introducción: microfrontends en móvil
 
 > Tutorial de la demo. Capítulos:
-> **00 Intro** · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [**06 Dominios por negocio**](06-dominios-por-negocio.md)
+> **00 Intro** · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · [09 Ofuscación](09-ofuscacion.md) · [10 DevTools](10-devtools-y-debug.md) · [11 Migración](11-migracion.md)
 
 > ⚠️ **Nota de evolución.** Los capítulos 01–05 enseñan la **mecánica** de Module
 > Federation y Reanimated usando una primera estructura (MFEs `Pokedex`/`Detail`

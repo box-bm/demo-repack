@@ -1,6 +1,6 @@
 # 10 · DevTools y depuración de microfrontends
 
-> [06 Dominios](06-dominios-por-negocio.md) … [09 Ofuscación](09-ofuscacion.md) · **10 DevTools**
+> [00 Intro](00-intro.md) · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · [09 Ofuscación](09-ofuscacion.md) · **10 DevTools** · [11 Migración](11-migracion.md)
 
 Depurar una app de microfrontends tiene retos que un monolito no tiene: el código se carga **por red**, en **varios bundles**, desde **varios servidores**. Estas son las herramientas y técnicas, de la más general a la más específica de MFE.
 
@@ -86,4 +86,4 @@ Re.Pack emite source maps también para los chunks remotos, así que los stack t
 4. ¿El error boundary muestra el mensaje? Úsalo para ver la causa.
 5. Para errores de lógica, abre React Native DevTools y depura como en un monolito.
 
-← [09 · Ofuscación](09-ofuscacion.md) · → [11 · Guía de migración](11-migracion.md)
+← [09 · Ofuscación](09-ofuscacion.md) · Siguiente: [11 · Guía de migración →](11-migracion.md)
