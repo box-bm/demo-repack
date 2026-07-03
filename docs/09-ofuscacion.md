@@ -1,6 +1,6 @@
 # 09 · Ofuscación de código JS
 
-> [06 Dominios](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · **09 Ofuscación**
+> [00 Intro](00-intro.md) · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · **09 Ofuscación** · [10 DevTools](10-devtools-y-debug.md) · [11 Migración](11-migracion.md)
 
 Los bundles de los dominios **se descargan por red**, así que proteger el JavaScript de un squad (su lógica de negocio, sus cadenas) tiene valor real. Aquí ofuscamos el dominio **Cuenta** con `javascript-obfuscator`, integrado en el pipeline de Re.Pack/Rspack.
 
@@ -91,4 +91,4 @@ Además se verificó en el **simulador** que el dominio **ofuscado sigue funcion
 - Es **defensa en profundidad**: combínala con Hermes (capa que de verdad convierte a binario).
 - Compara tu solución por los **knobs** de arriba (qué oculta, a qué coste de tamaño/CPU) y por **dónde** actúa en el pipeline (fuente vs. bundle vs. bytecode).
 
-← [08 · Módulo nativo](08-modulo-nativo-turbomodule.md)
+← [08 · Módulo nativo](08-modulo-nativo-turbomodule.md) · Siguiente: [10 · DevTools y debug →](10-devtools-y-debug.md)

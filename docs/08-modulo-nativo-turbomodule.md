@@ -1,6 +1,8 @@
 # 08 · Módulo nativo propio (TurboModule)
 
-> [06 Dominios](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · **08 Módulo nativo** — un TurboModule propio, compilado en el host y consumido por un dominio.
+> [00 Intro](00-intro.md) · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + primer MFE](03-host-y-primer-mfe.md) · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · **08 Módulo nativo** · [09 Ofuscación](09-ofuscacion.md) · [10 DevTools](10-devtools-y-debug.md) · [11 Migración](11-migracion.md)
+>
+> Un TurboModule propio, compilado en el host y consumido por un dominio.
 
 Este capítulo cierra la idea que recorre toda la demo: **lo nativo vive en el host; los dominios consumen su interfaz JavaScript.** Aquí lo hacemos con un módulo nativo escrito **desde cero** (no una librería de terceros), usando la **New Architecture** de React Native y **Codegen**.
 
@@ -129,4 +131,4 @@ En la pestaña **Cuenta**, la tarjeta "📱 Dispositivo (módulo nativo)" muestr
 - Un squad de **plataforma** puede crear módulos nativos (TurboModules) y publicarlos como paquetes; los squads de **negocio** los consumen como una API JS estable.
 - Pero recuerda: añadir o cambiar un módulo nativo **obliga a recompilar y publicar el binario** (tienda). Solo el JavaScript de los dominios se actualiza por red. Esa línea define qué va en la "plataforma" y qué en los "dominios".
 
-← [07 · Storage](07-storage-local-y-seguro.md)
+← [07 · Storage](07-storage-local-y-seguro.md) · Siguiente: [09 · Ofuscación →](09-ofuscacion.md)

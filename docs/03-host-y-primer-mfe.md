@@ -1,6 +1,6 @@
 # 03 · Host + primer microfrontend (código)
 
-> [00 Intro](00-intro.md) · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · **03 Host + primer MFE**
+> [00 Intro](00-intro.md) · [01 Setup monorepo](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · **03 Host + primer MFE** · [04 Comunicación](04-comunicacion-entre-mfes.md) · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · [09 Ofuscación](09-ofuscacion.md) · [10 DevTools](10-devtools-y-debug.md) · [11 Migración](11-migracion.md)
 
 Aquí conectamos la teoría con el código real de `apps/host` y `packages/mfe-pokedex`.
 
@@ -154,4 +154,4 @@ pnpm ios
 - **Capa 2:** un segundo MFE (detalle del Pokémon) y la **comunicación** real entre microfrontends (event bus + store), más Reanimated.
 - El bus ya está cableado: la Home del host se suscribe a `pokemon:selected`, y al tocar un Pokémon en la Pokedex (otro bundle) la Home lo refleja. Ese es el primer ejemplo de comunicación cross-MFE.
 
-← [02 · Module Federation](02-module-federation-basics.md)
+← [02 · Module Federation](02-module-federation-basics.md) · Siguiente: [04 · Comunicación entre MFEs →](04-comunicacion-entre-mfes.md)

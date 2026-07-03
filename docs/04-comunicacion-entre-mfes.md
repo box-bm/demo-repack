@@ -1,6 +1,6 @@
 # 04 · Comunicación entre microfrontends
 
-> [00 Intro](00-intro.md) · [01 Setup](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + 1er MFE](03-host-y-primer-mfe.md) · **04 Comunicación** · [05 Reanimated](05-reanimated.md)
+> [00 Intro](00-intro.md) · [01 Setup](01-setup-monorepo.md) · [02 Module Federation](02-module-federation-basics.md) · [03 Host + 1er MFE](03-host-y-primer-mfe.md) · **04 Comunicación** · [05 Reanimated](05-reanimated.md) · [06 Dominios por negocio](06-dominios-por-negocio.md) · [07 Storage](07-storage-local-y-seguro.md) · [08 Módulo nativo](08-modulo-nativo-turbomodule.md) · [09 Ofuscación](09-ofuscacion.md) · [10 DevTools](10-devtools-y-debug.md) · [11 Migración](11-migracion.md)
 
 Esta es **la** pregunta del millón con microfrontends: si cada MFE es un bundle independiente cargado en runtime, **¿cómo se hablan entre ellos?** La demo muestra tres patrones, todos apoyados en que `@demo/shared` es un **singleton de Module Federation** (una sola instancia en memoria para todos los contenedores).
 
@@ -92,4 +92,4 @@ Así, Pokedex dispara la navegación hacia Detail **sin saber que Detail existe*
 3. **Evita acoplar MFEs entre sí.** Se comunican a través de `shared` (bus/store) y del host, nunca importándose directamente.
 4. **Versiona el contrato con cuidado.** Cambiar la forma de un evento o del store es un *breaking change* para todos los MFEs que lo consumen — justo el tipo de coordinación que esta arquitectura te obliga a pensar.
 
-Siguiente: [05 · Reanimated en un microfrontend →](05-reanimated.md)
+← [03 · Host + primer MFE](03-host-y-primer-mfe.md) · Siguiente: [05 · Reanimated en un microfrontend →](05-reanimated.md)
