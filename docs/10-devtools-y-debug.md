@@ -17,7 +17,7 @@ No hay nada "especial" que hacer por ser MFE: como el runtime es compartido, dep
 
 ## 2. El dev-server de Re.Pack (build y HMR)
 
-Cada dominio tiene su propio dev-server (host :8081, Catálogo :9001, Equipo :9002, Cuenta :9003). En su terminal ves:
+Cada dominio tiene su propio dev-server (host :8085, Catálogo :9001, Equipo :9002, Cuenta :9003). En su terminal ves:
 - la **compilación** de cada plataforma (`Compiled ios in …`),
 - **HMR/Fast Refresh** al guardar,
 - los **manifiestos** publicados (`Manifest Link: http://localhost:9001/ios/mf-manifest.json`).

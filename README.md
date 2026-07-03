@@ -89,7 +89,7 @@ export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 pnpm --filter @demo/host pods
 
 # 3. Dev-servers: host + un dominio por terminal
-pnpm dev:host       # shell    → http://localhost:8081
+pnpm dev:host       # shell    → http://localhost:8085
 pnpm dev:catalogo   # Catálogo → http://localhost:9001
 pnpm dev:equipo     # Equipo   → http://localhost:9002
 pnpm dev:cuenta     # Cuenta   → http://localhost:9003

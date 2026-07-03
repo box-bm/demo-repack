@@ -138,7 +138,7 @@ El MFE también tiene un `index.js` "standalone" para desarrollarlo **aislado** 
 ## 5. Ejecutar y verificar
 
 ```bash
-pnpm dev:host        # :8081
+pnpm dev:host        # :8085
 pnpm dev:pokedex     # :9001
 pnpm ios
 ```

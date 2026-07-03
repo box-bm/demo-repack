@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "react-native start",
+    "start": "react-native start --port 8085",
     "ios": "react-native run-ios",
     "android": "react-native run-android",
     "pods": "cd ios && bundle install && bundle exec pod install",
